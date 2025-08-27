@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <style>
+        nav {
+            background-color: gray;
+            padding: 1rem;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 20px;
+            font-size: 1.1rem;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin-left: auto;
+            gap: 1rem;
+        }
+
+        nav ul li {
+            display: inline;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="">COLLEGE</a>
+        <ul>
+            <li><a href="{% url 'adminhome' %}">Home</a></li>
+            <li><a href="{% url 'coursepage' %}">Course</a></li>
+            <li><a href="{% url 'studentpage' %}">Student</a></li>
+            <li><a href="{% url 'studentdetails' %}">Student Details</a></li>
+            <li><a href="{% url 'teacherdetails' %}">Teacher Details</a></li>
+            <li><a href="{% url 'logoutfun' %}">Logout</a></li>
+        </ul>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+</body>
+</html>

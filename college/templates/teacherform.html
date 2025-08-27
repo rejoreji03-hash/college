@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 30px;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 25px 30px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 24px;
+      color: #333;
+    }
+
+    /* Message alert styling */
+    .messages {
+      margin-bottom: 15px;
+    }
+
+    .alert {
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      font-size: 15px;
+      text-align: center;
+      font-weight: bold;
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 30px;
+      row-gap: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      border-radius: 8px;
+      transition: border 0.2s ease;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #007BFF;
+      outline: none;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    button {
+      grid-column: span 2;
+      padding: 12px;
+      background: #007BFF;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Messages appear ABOVE the header -->
+    {% if messages %}
+      <div class="messages">
+        {% for msg in messages %}
+          <div class="alert">{{ msg }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <h2>Teacher Registration</h2>
+
+    <form action="{% url 'adddetails' %}" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div>
+        <label for="fname">First Name</label>
+        <input type="text" name="fname" id="fname" required>
+      </div>
+
+      <div>
+        <label for="lname">Last Name</label>
+        <input type="text" name="lname" id="lname" required>
+      </div>
+
+      <div>
+        <label for="username">Username</label>
+        <input type="text" name="username" id="username" required>
+      </div>
+
+      <div>
+        <label for="age">Age</label>
+        <input type="number" name="age" id="age" required>
+      </div>
+
+      <div>
+        <label for="pass">Password</label>
+        <input type="password" name="pass" id="pass" required>
+      </div>
+
+      <div>
+        <label for="cpass">Confirm Password</label>
+        <input type="password" name="cpass" id="cpass" required>
+      </div>
+
+      <div>
+        <label for="phone">Phone</label>
+        <input type="text" name="phone" id="phone" required>
+      </div>
+
+      <div>
+        <label for="image">Profile Image</label>
+        <input type="file" name="image" id="image" required>
+      </div>
+
+      <div class="full-width">
+        <label for="address">Address</label>
+        <textarea name="address" id="address" rows="3" required></textarea>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required>
+      </div>
+
+      <div>
+        <label for="course">Course</label>
+        <select name="course" id="course" required>
+          {% for c in courses %}
+            <option value="{{ c.id }}">{{ c.coursename }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+</body>
+</html>

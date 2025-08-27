@@ -1,0 +1,118 @@
+{% extends 'navbar.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: url('{% static "images/student.jpg" %}') no-repeat center center fixed;
+        background-attachment: fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+    }
+
+    form {
+        width: 400px;
+        margin-left: 50px;
+        background: rgba(249, 245, 245, 0.95);
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button[type="submit"] {
+        margin-top: 25px;
+        padding: 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #45a049;
+    }
+</style>
+
+
+<form action="{% url 'edit_student' student.id %}" method="POST">
+    {% csrf_token %}
+    <h1>EDIT STUDENT DETAILS</h1>
+
+    <label for="coursename">Course Name</label>
+    <select name="crsname" id="coursename">
+        {% for c in course %}
+        {% if c.id == student.course.id %}
+        <option value="{{c.id}}" selected >{{c.coursename}}</option>
+        {% else %}
+        <option value="{{c.id}}">{{c.coursename}}</option>
+        {% endif %}
+        {% endfor %}
+    </select>
+
+    <label for="studentname">Student Name</label>
+    <input type="text" name="stdname" id="studentname" required value="{{student.studentname}}">
+
+    <label for="age">Age</label>
+    <input type="number" name="stdage" id="age" required value="{{student.age}}">
+
+    <label for="address">Address</label>
+    <textarea name="stdaddress" id="address" required>{{student.address}}</textarea>
+
+    <label for="dojoin">Date of Joining</label>
+    <input type="date" name="stddojoin" id="dojoin" required value="{{ student.joiningdate|date:'Y-m-d' }}">
+
+    <button type="submit">Submit</button>
+</form>
+<script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const selectedValue = "{{ student.course.id }}"; // Get the selected course ID
+            const dropdown = document.getElementById('coursename'); // The dropdown element
+      
+            // Loop through each option in the dropdown and hide the selected one from the list
+            for (let option of dropdown.options) {
+                if (option.value === selectedValue) {
+                    option.style.display = 'none'; // Hide the selected option from the list
+                    
+                }
+            }
+        });
+</script>
+{% endblock %}

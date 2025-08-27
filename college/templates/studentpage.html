@@ -1,0 +1,99 @@
+{% extends 'navbar.html' %}
+{% block content %}
+{% load static %}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: url('{% static "images/student.jpg" %}') no-repeat center center fixed;
+        background-attachment: fixed;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        height: 100vh;
+    }
+
+    form {
+        width: 400px;
+        margin-left: 50px;
+        background: rgba(249, 245, 245, 0.95);
+        padding: 25px 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    form h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="email"],
+    input[type="date"],
+    select,
+    textarea {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+        font-size: 14px;
+    }
+
+    textarea {
+        resize: vertical;
+    }
+
+    button[type="submit"] {
+        margin-top: 25px;
+        padding: 12px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    button[type="submit"]:hover {
+        background-color: #45a049;
+    }
+</style>
+
+<form action="{% url 'add_student' %}" method="POST">
+    {% csrf_token %}
+    <h2>SIGNUP</h2>
+
+    <label for="coursename">Course Name</label>
+    <select name="crsname" id="coursename" required>
+        {% for c in course %}
+        <option value="{{c.id}}">{{c.coursename}}</option>
+        {% endfor %}
+    </select>
+
+    <label for="studentname">Student Name</label>
+    <input type="text" name="stdname" id="studentname" placeholder="Student Name" required>
+
+    <label for="age">Age</label>
+    <input type="number" name="stdage" id="age" required placeholder="Age">
+
+    <label for="address">Address</label>
+    <textarea name="stdaddress" id="address" required placeholder="Address"></textarea>
+
+    <label for="dojoin">Date of Joining</label>
+    <input type="date" name="stddojoin" id="dojoin" required>
+
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'navbar.html' %}
+{% block content %}
+{% load static %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: url("{% static 'images/table.jpg' %}") no-repeat center center fixed;
+        background-size: cover;
+    }
+
+    .overlay {
+        background: rgba(255, 255, 255, 0.9); /* white transparent layer */
+        width: 90%;
+        max-width: 1000px;
+        margin: 40px auto;
+        padding: 20px 30px;
+        border-radius: 10px;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    th {
+        background: #007BFF;
+        color: white;
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+        background: #f9f9f9;
+    }
+
+    tr:hover {
+        background: #f1f7ff;
+    }
+
+    td {
+        font-size: 14px;
+        color: #444;
+        border-bottom: 1px solid #ddd;
+    }
+
+    /* Button Styling */
+    .action-btn {
+        padding: 6px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 13px;
+        color: white;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .edit-btn {
+        background-color: #6f42c1; /* purple */
+    }
+
+    .delete-btn {
+        background-color: #e63946; /* red */
+    }
+
+    .action-btn:hover {
+        opacity: 0.85;
+    }
+</style>
+
+<div class="overlay">
+    <h1>TEACHER DETAILS</h1>
+    <table>
+        <tr>
+            <th>Teacher Name</th>
+            <th>E-Mail</th>
+            <th>Age</th>
+            <th>Course</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+        {% for tr in teacher %}
+        <tr>
+            <td>{{ tr.user.first_name }} {{ tr.user.last_name }}</td>
+            <td>{{tr.user.email}}</td>
+            <td>{{tr.age}}</td>
+            <td>{{tr.course.coursename}}</td>
+            <td>
+                <img src="{{ tr.image.url }}" width="100" height="100">
+            </td>
+            <td>
+                <a href="{% url 'deleteteacher' tr.id %}" 
+                   onclick="return confirm('Are you sure you want to delete this teacher?');" 
+                   class="action-btn delete-btn">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
