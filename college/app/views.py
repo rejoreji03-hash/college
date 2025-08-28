@@ -175,27 +175,27 @@ def edit_teacher(request, pk):
         course_id = request.POST.get('course')
         image = request.FILES.get('image')
 
-        # ✅ Validations
+        #  Validations
         if User.objects.filter(username=username).exclude(id=user.id).exists():
-            messages.error(request, '⚠️ Username already exists')
+            messages.error(request, ' Username already exists')
             return redirect('edit_teacher', pk=teacher.id)
 
         elif not phone.isdigit() or len(phone) != 10:
-            messages.error(request, '⚠️ Invalid Phone Number')
+            messages.error(request, ' Invalid Phone Number')
             return redirect('edit_teacher', pk=teacher.id)
 
         elif '@' not in email or '.com' not in email:
-            messages.error(request, '⚠️ Enter a valid email address')
+            messages.error(request, ' Enter a valid email address')
             return redirect('edit_teacher', pk=teacher.id)
 
-        # ✅ Update User fields
+        #  Update User fields
         user.first_name = fname
         user.last_name = lname
         user.username = username
         user.email = email
         user.save()
 
-        # ✅ Update Teacher fields
+        #  Update Teacher fields
         teacher.age = age
         teacher.phone = phone
         teacher.address = address
@@ -204,7 +204,7 @@ def edit_teacher(request, pk):
             teacher.image = image
         teacher.save()
 
-        messages.success(request, '✅ Profile updated successfully!')
+        messages.success(request, ' Profile updated successfully!')
         return redirect('userhome')
 
     # GET request → Show form
